@@ -1,0 +1,126 @@
+{% extends 'cosmeticapp/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+
+    <!-- Order Success Header -->
+    <div class="p-4 rounded text-center mb-5"
+        style="background: linear-gradient(to right, #ff7eb3, #ff758c); color:white;">
+        <h2>Thank you for Your Purchase!</h2>
+        <p>Order No #{{ order.id }}</p>
+        <p>{{ order.created_at|date:"M d, Y H:i A" }}</p>
+    </div>
+
+
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-6 mb-4">
+
+            <!-- Billing Address -->
+            <div class="mb-4">
+                <h5>Billing Address</h5>
+
+                <p>
+                    <b>Name :</b> {{ order.first_name }} {{ order.last_name }}<br>
+                    <b>Address :</b> {{ order.address }}<br>
+                    <b>{{ order.city }}</b>, {{ order.state }} - {{ order.pincode }}<br>
+                    <b>Phone :</b> {{ order.mobile }}
+                </p>
+            </div>
+
+
+            <!-- Bus + Delivery -->
+            <div class="d-flex align-items-center flex-wrap">
+
+                <div class="me-4 mb-3">
+                    <img src="{% static 'cosmeticapp/images/bus.gif' %}" class="bus" alt="Delivery Bus"
+                        style="width:150px;">
+                </div>
+
+                <div>
+                    <h5>Estimated Delivery</h5>
+                    <p>
+                        Thursday, March 23rd<br>
+                        via premium express courier
+                    </p>
+
+                    <!-- FIXED TRACK ORDER BUTTON -->
+                    <a href="{% url 'track_orders' %}" class="btn btn-pink">
+                        Track Order
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE : ORDER SUMMARY -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm p-4">
+
+                <h5 class="mb-3">Order Summary</h5>
+
+                {% for item in order.items.all %}
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <!-- Product Image -->
+                    <div class="me-3">
+                        <img src="{{ item.product.image.url }}"
+                            style="width:60px;height:60px;object-fit:cover;border-radius:6px;">
+                    </div>
+
+                    <!-- Product Details -->
+                    <div>
+                        <p class="mb-0">
+                            <b>{{ item.product.name }}</b>
+                        </p>
+                        <small>Qty : {{ item.quantity }}</small>
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                <hr>
+
+                <p>Subtotal: ₹{{ order.subtotal|floatformat:2 }}</p>
+                <p>Shipping: ₹{{ order.shipping|floatformat:2 }}</p>
+                <p>GST: ₹{{ order.gst|floatformat:2 }}</p>
+
+                <h6>
+                    <strong>Total: ₹{{ order.total|floatformat:2 }}</strong>
+                </h6>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+    .bus {
+        position: relative;
+        animation: moveBus 1s infinite alternate;
+    }
+
+    @keyframes moveBus {
+        from {
+            left: 0
+        }
+
+        to {
+            left: 15px
+        }
+    }
+</style>
+
+{% endblock %}

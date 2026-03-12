@@ -1,0 +1,381 @@
+{% extends 'cosmeticapp/base.html' %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+
+<style>
+    /* HERO SECTION */
+    body {
+        overflow-x: hidden;
+    }
+
+    .about-hero {
+        background:url("{% static 'cosmeticapp/images/about-banner.png' %}") center/cover no-repeat;
+        height: 400px;
+        display: flex;
+
+        background-position: cover;
+        /* width: 1400px; */
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+    }
+
+    .hero-box {
+        background: rgb(171, 163, 163);
+        padding: 25px 60px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .hero-box h3 {
+        font-weight: 600;
+    }
+
+    /* STORY SECTION */
+
+    .story-section {
+        margin-top: 70px;
+    }
+
+    .story-img img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    /* CORE VALUES */
+
+    .core-values {
+        margin-top: 80px;
+        text-align: center;
+    }
+
+    /* .value-card {
+        background: #ff3f86;
+        color: white;
+        padding: 40px 25px;
+        border-radius: 25px 25px 10px 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+    } */
+
+    .value-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .icon-box {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    /* ICON ANIMATIONS */
+
+    .crown-icon {
+        animation: crownMove 2s infinite alternate;
+    }
+
+    @keyframes crownMove {
+        0% {
+            transform: translateY(0)
+        }
+
+        100% {
+            transform: translateY(-8px)
+        }
+    }
+
+    .heart-icon {
+        animation: heartBeat 1.3s infinite;
+    }
+
+    @keyframes heartBeat {
+        0% {
+            transform: scale(1)
+        }
+
+        50% {
+            transform: scale(1.3)
+        }
+
+        100% {
+            transform: scale(1)
+        }
+    }
+
+    .leaf-icon {
+        animation: leafWave 3s infinite ease-in-out;
+    }
+
+    @keyframes leafWave {
+        0% {
+            transform: rotate(0)
+        }
+
+        50% {
+            transform: rotate(12deg)
+        }
+
+        100% {
+            transform: rotate(0)
+        }
+    }
+
+    /* FOUNDER */
+
+    .founder {
+        margin-top: 80px;
+    }
+
+    .founder img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    /* COMMITMENT */
+
+    .commitment {
+        margin-top: 70px;
+        background: #f6cfdc;
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .commit-btn {
+        background: #ff2e7e;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    .commit-btn:hover {
+        background: #e31c6a;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+
+        .hero-box {
+            padding: 20px;
+        }
+
+        .value-card {
+            margin-bottom: 25px;
+        }
+
+    }
+
+
+    .value-card {
+        background: #ff3f86;
+        color: white;
+        padding: 50px 25px;
+        text-align: center;
+
+        /* THIS CREATES THE SEMI CIRCLE TOP */
+        border-radius: 200px 200px 12px 12px;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+        height: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+</style>
+
+<!-- HERO -->
+
+<div class="about-hero" data-aos="fade-down">
+
+    <div class="hero-box">
+
+        <h3>The Art of Radiant Skin</h3>
+
+        <p>
+            The legacy of timeless beauty and scientific precision,
+            crafted for the modern connoisseur
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- OUR STORY -->
+
+<div class="row story-section align-items-center">
+
+    <div class="col-md-6" data-aos="fade-right">
+
+        <h4>Our story</h4>
+
+        <p>
+            At Glowify, beauty is more than makeup — it's confidence,
+            self-expression, and self-love.
+        </p>
+
+        <p>
+            We create high-quality, skin-friendly cosmetics designed to enhance
+            your natural glow. Every product is crafted with care,
+            combining modern beauty trends with premium ingredients
+            to deliver long-lasting results.
+        </p>
+
+        <h4 class="mt-4">Our Mission</h4>
+
+        <p>
+            To make beauty accessible, empowering, and effortless for everyone.
+            From bold lip shades to everyday essentials,
+            our collections are designed to suit every skin tone and style.
+        </p>
+
+    </div>
+
+
+    <div class="col-md-6 story-img" data-aos="fade-left">
+
+        <img src="{% static 'cosmeticapp/images/about-girls.png' %}">
+
+    </div>
+
+</div>
+
+
+<!-- CORE VALUES -->
+
+<div class="core-values">
+
+    <h4 data-aos="fade-up">Our Core Values</h4>
+
+    <div class="row mt-5">
+
+        <div class="col-md-4" data-aos="zoom-in">
+
+            <div class="value-card">
+
+                <div class="icon-box crown-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+
+                <h6>Premium Quality</h6>
+
+                <p>
+                    We create high-performance beauty products with
+                    carefully selected ingredients.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+
+            <div class="value-card">
+
+                <div class="icon-box heart-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <h6>Empowered Confidence</h6>
+
+                <p>
+                    Our mission is to inspire confidence and celebrate
+                    individuality through every shade.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+
+            <div class="value-card">
+
+                <div class="icon-box leaf-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+
+                <h6>Ethical Beauty</h6>
+
+                <p>
+                    Cruelty-free, responsible, and committed to
+                    sustainable beauty practices.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOUNDER -->
+
+<div class="row founder align-items-center">
+
+    <div class="col-md-4" data-aos="fade-right">
+
+        <img src="{% static 'cosmeticapp/images/founder.png' %}" style="height: 500px;">
+
+    </div>
+
+    <div class="col-md-8" data-aos="fade-left">
+
+        <h4>Meet the Founder</h4>
+
+        <p>
+            Behind every shade, there is a story.
+            Our founder started Glowify with a simple vision —
+            to create beauty products that celebrate individuality
+            and empower confidence.
+        </p>
+
+        <p>
+            With a passion for skincare and makeup innovation,
+            she believes that beauty should be inclusive,
+            luxurious, and accessible to everyone.
+        </p>
+
+        <p>
+            Her dedication to excellence continues to shape
+            every product we create.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- COMMITMENT -->
+
+<div class="commitment" data-aos="fade-up">
+
+    <h4>Our Unwavering Commitment</h4>
+
+    <p>
+        At our core, we are dedicated to delivering beauty without compromise.
+    </p>
+
+    <p>
+        We are committed to creating high-quality,
+        skin-friendly products that combine innovation,
+        safety, and performance.
+    </p>
+
+    <a href="#" class="commit-btn">View sustainability Report</a>
+
+</div>
+
+
+{% endblock %}

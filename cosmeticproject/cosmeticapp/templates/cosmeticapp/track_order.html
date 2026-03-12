@@ -1,0 +1,190 @@
+{% extends 'cosmeticapp/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+
+    {% for order in orders %}
+
+    <div class="row mb-5">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-8">
+
+            <!-- Product Banner -->
+            <div class="product-banner p-4 mb-4">
+                <h3 class="text-white mb-0">
+
+                    {% for item in order.items.all %}
+                    {{ item.product.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+
+                </h3>
+            </div>
+
+
+            <!-- ORDER STEPS -->
+            <div class="order-steps mb-4">
+
+                <div class="step active">
+                    <div class="circle">✓</div>
+                    <p>Ordered</p>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step active">
+                    <div class="circle">✓</div>
+                    <p>Processing</p>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <div class="circle">✓</div>
+                    <p>Shipped</p>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <div class="circle">✓</div>
+                    <p>Out for Delivery</p>
+                </div>
+
+            </div>
+
+
+            <p class="text-center text-muted mb-4">
+                Your order was placed on {{ order.created_at|date:"M d, Y H:i A" }}
+            </p>
+
+
+            <!-- MAP -->
+            <div class="map-box">
+                <img src="{% static 'cosmeticapp/images/map.jpg' %}" class="img-fluid w-100">
+
+                <button class="btn btn-light map-btn">
+                    📍 View Live Map
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-4 mt-4 mt-lg-0">
+
+            <div class="card shadow-lg p-4 delivery-card">
+
+                <h4>Delivery Details</h4>
+
+                <p class="text-muted">Order Number</p>
+                <h6>#{{ order.id }}</h6>
+
+
+                <h5 class="mt-3">Shipping Address</h5>
+
+                <p>
+                    {{ order.first_name }} {{ order.last_name }} <br>
+                    {{ order.address }} <br>
+                    {{ order.city }}, {{ order.state }} <br>
+                    {{ order.pincode }} <br>
+                    Phone : {{ order.mobile }}
+                </p>
+
+
+                <!-- <h5 class="mt-3">Shipping Method</h5> -->
+
+                <!-- <p>
+                    <i class="fa-solid fa-truck"></i>
+                    {{ order.shipping_method }}
+                </p> -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    {% endfor %}
+
+</div>
+
+
+
+<style>
+    .product-banner {
+        background: linear-gradient(to right, #ff6ea9, #ff7eb3);
+        border-radius: 15px;
+    }
+
+    .order-steps {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .step {
+        text-align: center;
+        flex: 1;
+    }
+
+    .circle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        font-weight: bold;
+    }
+
+    .step.active .circle {
+        background: #ff6ea9;
+        color: white;
+    }
+
+    .line {
+        height: 2px;
+        background: #ddd;
+        flex: 1;
+    }
+
+    .map-box {
+        position: relative;
+    }
+
+    .map-btn {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        border-radius: 30px;
+        padding: 10px 20px;
+    }
+
+    .delivery-card {
+        border-radius: 15px;
+    }
+
+    @media(max-width:768px) {
+
+        .order-steps {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .line {
+            display: none;
+        }
+
+    }
+</style>
+
+{% endblock %}

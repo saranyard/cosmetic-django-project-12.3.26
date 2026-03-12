@@ -1,0 +1,142 @@
+{% extends 'cosmeticapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Your Cart</h2>
+
+    {% if cart_items %}
+    <!-- Form to update quantities in DB -->
+    <form method="POST" action="{% url 'cart' %}">
+        {% csrf_token %}
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                {% for item in cart_items %}
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <!-- Product Image -->
+                            <div class="col-md-2">
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                    class="img-fluid rounded" style="width:80px; height:auto;">
+                            </div>
+
+                            <!-- Product Info -->
+                            <div class="col-md-4">
+                                <h5>{{ item.product.name }}</h5>
+                                <small>{{ item.product.description }}</small>
+                            </div>
+
+                            <!-- Quantity -->
+                            <div class="col-md-3 text-center">
+                                <div class="input-group input-group-sm justify-content-center">
+                                    <button type="button" class="btn btn-outline-secondary btn-minus"
+                                        data-item-id="{{ item.id }}">-</button>
+                                    <input type="number" name="quantity_{{ item.id }}"
+                                        class="form-control cart-quantity text-center" value="{{ item.quantity }}"
+                                        min="1" style="max-width:70px;" data-item-id="{{ item.id }}"
+                                        data-price="{{ item.product.price }}">
+                                    <button type="button" class="btn btn-outline-secondary btn-plus"
+                                        data-item-id="{{ item.id }}">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Price + Total + Remove -->
+                            <div class="col-md-3 text-end">
+                                <p class="mb-1">Price: ₹{{ item.product.price }}</p>
+                                <!-- <p class="fw-bold">Total: ₹<span class="item-total">{{ item.total_price }}</span></p> -->
+                                <p class="fw-bold">
+                                    Total: ₹<span class="item-total">{{ item.price|floatformat:2 }}</span>
+                                </p>
+                                <a href="{% url 'remove_from_cart' item.id %}"
+                                    class="btn btn-sm btn-danger mt-2">Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Update Cart button -->
+                <button type="submit" class="btn btn-primary w-100 mb-3">Update Cart</button>
+                <a href="{% url 'home' %}" class="btn btn-outline-primary w-100">Continue Shopping</a>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Order Summary</h5>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Subtotal</span>
+                                <strong>₹{{ subtotal }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Estimated Shipping</span>
+                                <strong>₹{{ shipping }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>GST</span>
+                                <strong>₹{{ gst }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Total</span>
+                                <strong>₹{{ total }}</strong>
+                            </li>
+                        </ul>
+                        <a href="{% url 'checkout' %}" class="btn btn-pink w-100">Proceed to Checkout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    {% else %}
+    <p class="text-muted">Your cart is empty.</p>
+    <a href="{% url 'home' %}" class="btn btn-outline-primary">Go to Home Page</a>
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const quantities = document.querySelectorAll(".cart-quantity");
+
+        // + button
+        document.querySelectorAll(".btn-plus").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const id = btn.dataset.itemId;
+                const input = document.querySelector(`input[data-item-id='${id}']`);
+                input.value = parseInt(input.value) + 1;
+                updateItemTotal(id);
+            });
+        });
+
+        // - button
+        document.querySelectorAll(".btn-minus").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const id = btn.dataset.itemId;
+                const input = document.querySelector(`input[data-item-id='${id}']`);
+                if (parseInt(input.value) > 1) {
+                    input.value = parseInt(input.value) - 1;
+                    updateItemTotal(id);
+                }
+            });
+        });
+
+        // Update item total on quantity change
+        quantities.forEach(input => {
+            input.addEventListener("input", () => {
+                updateItemTotal(input.dataset.itemId);
+            });
+        });
+
+        function updateItemTotal(id) {
+            const input = document.querySelector(`input[data-item-id='${id}']`);
+            const totalElem = input.closest(".row").querySelector(".item-total");
+            const price = parseFloat(input.dataset.price);
+            const qty = parseInt(input.value);
+            totalElem.textContent = price * qty;
+        }
+    });
+</script>
+{% endblock %}

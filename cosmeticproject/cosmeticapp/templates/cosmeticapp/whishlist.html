@@ -1,0 +1,15 @@
+{% extends 'cosmeticapp/base.html' %}
+{% load static %}
+{% for item in items %}
+
+<div>
+    <img src="{{ item.product.image.url }}" width="100">
+    <p>{{ item.product.name }}</p>
+    <p>₹{{ item.product.price }}</p>
+</div>
+
+{% empty %}
+
+<p>No wishlist items</p>
+
+{% endfor %}

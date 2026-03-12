@@ -1,0 +1,395 @@
+{% extends 'cosmeticapp/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    /* Make radio inputs hidden but still functional */
+    .radio-card input[type="radio"] {
+        margin-top: 30px;
+    }
+
+    /* Style the label like a card */
+    .radio-card label {
+        display: block;
+        border: 1px solid #ccc;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    /* Pink background when radio is checked */
+    .radio-card input[type="radio"]:checked+label {
+        background-color: #ff69b4;
+        color: white;
+        border-color: #ff69b4;
+    }
+
+    /* Optional hover effect */
+    .radio-card label:hover {
+        background-color: #ffe6f0;
+    }
+</style>
+
+<div class="container my-5">
+    <h2 class="mb-4">Checkout</h2>
+    <div class="row">
+        <!-- Left side: Shipping + Payment -->
+        <div class="col-md-8">
+            <form method="post" id="checkoutForm">
+                {% csrf_token %}
+                <!-- Shipping Address -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-3">1. Shipping Address</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name <span style="color: red;">*</span></label>
+                                <input type="text" name="first_name" class="form-control required-shipping"
+                                    placeholder="e.g Narmatha">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="last_name" class="form-control required-shipping"
+                                    placeholder="e.g Thamaraj">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mobile No<span style="color: red;">*</span></label>
+                            <input type="text" name="mobile" class="form-control required-shipping"
+                                placeholder="Enter mobile number">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address<span style="color: red;">*</span></label>
+                            <input type="text" name="address" class="form-control required-shipping"
+                                placeholder="123 Luxury lane, Tenkasi">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">City<span style="color: red;">*</span></label>
+                                <input type="text" name="city" class="form-control required-shipping"
+                                    placeholder="e.g Tenkasi">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">State<span style="color: red;">*</span></label>
+                                <input type="text" name="state" class="form-control required-shipping"
+                                    placeholder="e.g Tamil Nadu">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Pin code<span style="color: red;">*</span></label>
+                                <input type="text" name="pincode" class="form-control required-shipping"
+                                    placeholder="Enter Pincode">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Method -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-3">2. Shipping Method</h5>
+                        <div class="form-check mb-2 radio-card">
+                            <input class="form-check-input" type="radio" name="shipping_method" id="standard1"
+                                value="Standard Delivery" checked>
+                            <label class="form-check-label" for="standard1">
+                                <span>Standard Delivery</span> <span style="float:right;">₹50</span><br>
+                                3-5 Business Days
+                            </label>
+                        </div>
+                        <div class="form-check radio-card">
+                            <input class="form-check-input" type="radio" name="shipping_method" id="standard2"
+                                value="Express Delivery">
+                            <label class="form-check-label" for="standard2">
+                                <span>Express Delivery</span> <span style="float:right;">₹100</span><br>
+                                1-2 Business Days
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-3">3. Payment Method</h5>
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs" id="paymentTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="credit-tab" data-bs-toggle="tab"
+                                    data-bs-target="#creditCardForm" type="button" role="tab">Credit Card</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="netbanking-tab" data-bs-toggle="tab"
+                                    data-bs-target="#netBankingForm" type="button" role="tab">Net Banking</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="upi-tab" data-bs-toggle="tab" data-bs-target="#upiForm"
+                                    type="button" role="tab">UPI</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content mt-3">
+                            <!-- Credit Card -->
+                            <div class="tab-pane fade show active" id="creditCardForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Card Number<span style="color: red;">*</span></label>
+                                        <input type="text" name="card_number" class="form-control required-credit"
+                                            placeholder="1234 3456 7643 8000">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Expiry Date<span style="color: red;">*</span></label>
+                                        <input type="text" name="expiry_date" class="form-control required-credit"
+                                            placeholder="MM/YYYY">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">CVV<span style="color: red;">*</span></label>
+                                        <input type="text" name="cvv" class="form-control required-credit"
+                                            placeholder="123">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Net Banking -->
+                            <div class="tab-pane fade" id="netBankingForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Savings Account No<span
+                                                style="color: red;">*</span></label>
+                                        <input type="text" name="account_no" class="form-control required-net"
+                                            placeholder="0000 0000 0000 0">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Account Holder Name<span
+                                                style="color: red;">*</span></label>
+                                        <input type="text" name="account_holder" class="form-control required-net"
+                                            placeholder="e.g Narmatha">
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label">Bank Name<span style="color: red;">*</span></label>
+                                        <input type="text" name="bank_name" class="form-control required-net"
+                                            placeholder="e.g IOB">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- UPI -->
+                            <div class="tab-pane fade" id="upiForm">
+                                <div class="form-check radio-card">
+                                    <input class="form-check-input" type="radio" name="upiOption" id="gpay" checked>
+                                    <label class="form-check-label" for="gpay">Google Pay</label>
+                                </div>
+                                <div class="form-check mt-2 radio-card">
+                                    <input class="form-check-input" type="radio" name="upiOption" id="phonepe">
+                                    <label class="form-check-label" for="phonepe">PhonePe</label>
+                                </div>
+                                <div class="form-check mt-2 radio-card">
+                                    <input class="form-check-input" type="radio" name="upiOption" id="paytm">
+                                    <label class="form-check-label" for="paytm">Paytm</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="placeOrderBtn" class="btn btn-pink w-100 mt-4">Place Order</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Popup Modal -->
+            <div id="processingModal" class="modal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content text-center p-4">
+                        <div class="spinner-border text-pink mb-3" role="status"></div>
+                        <h5>Processing Your Payment...</h5>
+                        <p class="text-muted">Please wait while we securely confirm your transaction.<br>Do not refresh
+                            or close this page.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JS -->
+            <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+            <!-- <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const placeOrderBtn = document.getElementById("placeOrderBtn");
+                    const modal = new bootstrap.Modal(document.getElementById("processingModal"));
+
+                    placeOrderBtn.addEventListener("click", function (e) {
+                        e.preventDefault();
+
+                        let validShipping = true;
+                        let validPayment = true;
+
+                        // Validate shipping fields
+                        document.querySelectorAll(".required-shipping").forEach(input => {
+                            if (!input.value.trim()) validShipping = false;
+                        });
+
+                        // Validate payment fields
+                        const activeTab = document.querySelector(".tab-pane.active");
+                        if (activeTab.id === "creditCardForm") {
+                            document.querySelectorAll(".required-credit").forEach(input => {
+                                if (!input.value.trim()) validPayment = false;
+                            });
+                        } else if (activeTab.id === "netBankingForm") {
+                            document.querySelectorAll(".required-net").forEach(input => {
+                                if (!input.value.trim()) validPayment = false;
+                            });
+                        } else if (activeTab.id === "upiForm") {
+                            const selectedUPI = document.querySelector("input[name='upiOption']:checked");
+                            if (!selectedUPI) validPayment = false;
+                        }
+
+                        if (!validShipping) {
+                            alert("Please fill all required shipping address fields.");
+                            return;
+                        }
+                        if (!validPayment) {
+                            alert("Please fill all required fields for the selected payment method.");
+                            return;
+                        }
+
+                        modal.show();
+
+                        // Redirect after 2 seconds
+                        setTimeout(() => {
+                            // window.location.href = 'order_success.html';
+                            document.getElementById("checkoutForm").submit();
+                        }, 2000);
+                    });
+                });
+            </script> -->
+
+
+
+
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    const placeOrderBtn = document.getElementById("placeOrderBtn");
+                    const modal = new bootstrap.Modal(document.getElementById("processingModal"));
+
+                    placeOrderBtn.addEventListener("click", function (e) {
+
+                        e.preventDefault();
+
+                        let validShipping = true;
+                        let validPayment = true;
+
+                        // Shipping validation
+                        document.querySelectorAll(".required-shipping").forEach(input => {
+                            if (!input.value.trim()) validShipping = false;
+                        });
+
+                        const activeTab = document.querySelector(".tab-pane.active");
+
+                        // Payment validation
+                        if (activeTab.id === "creditCardForm") {
+                            document.querySelectorAll(".required-credit").forEach(input => {
+                                if (!input.value.trim()) validPayment = false;
+                            });
+                        }
+                        else if (activeTab.id === "netBankingForm") {
+                            document.querySelectorAll(".required-net").forEach(input => {
+                                if (!input.value.trim()) validPayment = false;
+                            });
+                        }
+                        else if (activeTab.id === "upiForm") {
+                            const selectedUPI = document.querySelector("input[name='upiOption']:checked");
+                            if (!selectedUPI) validPayment = false;
+                        }
+
+                        if (!validShipping) {
+                            alert("Please fill all shipping fields.");
+                            return;
+                        }
+
+                        if (!validPayment) {
+                            alert("Please fill payment details.");
+                            return;
+                        }
+
+                        modal.show();
+
+                        setTimeout(function () {
+
+                            if (activeTab.id === "upiForm") {
+
+                                var options = {
+                                    "key": "{{ razorpay_key }}",
+                                    "amount": "{{ total }}" * 100,
+                                    "currency": "INR",
+                                    "name": "Glowify",
+                                    "description": "Cosmetic Order",
+                                    "prefill": {
+                                        "name": "{{ request.user.first_name }}",
+                                        "email": "{{ request.user.email }}",
+                                        "contact": document.querySelector("input[name='mobile']").value
+                                    },
+                                    "handler": function (response) {
+
+                                        // Create hidden input for payment id
+                                        var input = document.createElement("input");
+                                        input.type = "hidden";
+                                        input.name = "razorpay_payment_id";
+                                        input.value = response.razorpay_payment_id;
+
+                                        document.getElementById("checkoutForm").appendChild(input);
+
+                                        // Submit form after payment success
+                                        document.getElementById("checkoutForm").submit();
+                                    },
+
+                                    "theme": {
+                                        "color": "#ff69b4"
+                                    }
+                                };
+
+                                var rzp = new Razorpay(options);
+                                rzp.open();
+
+                            } else {
+
+                                // For Credit card / Netbanking
+                                document.getElementById("checkoutForm").submit();
+
+                            }
+
+                        }, 1500);
+
+                    });
+
+                });
+            </script>
+        </div>
+
+        <!-- Right side: Order Summary -->
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="mb-3">Order Summary</h5>
+                    {% for item in cart_items %}
+                    <div class="mb-3">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-thumbnail"
+                            style="width:80px; height:auto;">
+                        <strong>{{ item.product.name }}</strong><br>
+                        Shade - {{ item.product.description }}<br>
+                        Qty: {{ item.quantity }} × ₹{{ item.product.price }}<br>
+                        <small>Total: ₹{{ item.item_total }}</small>
+                    </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="d-flex justify-content-between"><span>Subtotal</span><span>₹{{ subtotal }}</span></div>
+                    <div class="d-flex justify-content-between"><span>Estimated
+                            Shipping</span><span>₹{{shipping}}</span></div>
+                    <div class="d-flex justify-content-between"><span>GST</span><span>₹{{ gst }}</span></div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>₹{{ total }}</span>
+                    </div>
+                    <p class="mt-3 text-muted small">* By placing your order, you agree to Glowify Terms of Service and
+                        Privacy Policy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
